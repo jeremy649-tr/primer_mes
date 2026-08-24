@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nuestro diario 💕</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Caveat:wght@500;600;700&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Cielo estrellado de fondo, siempre presente -->
+<canvas id="cielo"></canvas>
+
+<!-- Corazones y destellos flotando, en ambas pantallas -->
+<div id="ambiente" aria-hidden="true"></div>
+
+<!-- Audio de fondo. Cambia "musica/cancion.mp3" por tu archivo -->
+<audio id="bgMusic" loop preload="auto">
+  <source src="comñr.mp3" type="audio/mpeg">
+</audio>
+
+<!-- ============ PANTALLA DE INICIO: BOTÓN DE PLAY (no se toca) ============ -->
+<section id="inicio">
+  <div class="inicio-contenido">
+    <p class="etiqueta">un regalo para ti</p>
+    <h1 class="titulo-inicio">Feliz primer<br>Mes Amor✨</h1>
+
+    <button id="botonPlay" aria-label="Presiona play para comenzar">
+      <span class="anillo-play"></span>
+      <span class="anillo-play anillo-play2"></span>
+      <span class="icono-play">▶</span>
+    </button>
+    <p class="texto-play">presiona play para ver la sorpresa</p>
+  </div>
+</section>
+
+<!-- ============ DIARIO — álbum de página doble ============ -->
+<main id="diario" hidden>
+
+  <div class="libro-marco">
+    <div class="paginas" id="paginas">
+
+      <!-- SPREAD 1 -->
+      <article class="pagina" data-index="0">
+        <div class="spread">
+          <div class="hoja-flor hoja-flor-tl">🌸</div>
+          <div class="hoja-flor hoja-flor-br">🌸</div>
+          <div class="hoja-corazon hc1">💛</div>
+          <div class="hoja-corazon hc2">💛</div>
+
+          <div class="mitad mitad-izq">
+            <h2 class="spread-titulo" contenteditable="true">Primer mes<br>juntos <span class="titulo-corazon">💖</span></h2>
+            <!-- CAMBIA este texto -->
+            <p class="spread-texto" contenteditable="true">Hoy es un dia especial la fecha donde empeso todo amor nunca pense tener una conexion unica y tan especial 
+              llegaste a mi vida de una forma diferente de una forma que no me imagine y juntos de la mano de Dios todo ira bien 💖 .</p>
+          </div>
+
+          <div class="espiral-central" aria-hidden="true"></div>
+
+          <div class="mitad mitad-der">
+            <div class="marco-imagen">
+              <img src="fotos/ilustracion-caminata.png" alt="Pareja caminando juntos">
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- SPREAD 2 -->
+      <article class="pagina" data-index="1">
+        <div class="spread">
+          <div class="hoja-flor hoja-flor-tl">🌸</div>
+          <div class="hoja-flor hoja-flor-br">🌸</div>
+          <div class="hoja-corazon hc1">💛</div>
+          <div class="hoja-corazon hc2">💛</div>
+
+          <div class="mitad mitad-izq">
+            <h2 class="spread-titulo" contenteditable="true">Un recuerdo <span class="titulo-corazon">💕</span></h2>
+            <!-- CAMBIA este texto -->
+            <p class="spread-texto" contenteditable="true">Todavía recuerdo este momento como si fuera ayer. Contigo hasta lo más simple se vuelve especial 🌸.</p>
+          </div>
+
+          <div class="espiral-central" aria-hidden="true"></div>
+
+          <div class="mitad mitad-der">
+            <div class="marco-imagen">
+              <img src="fotos/foto1.jpeg" alt="Foto" onerror="this.closest('.marco-imagen').classList.add('sin-foto')">
+              <span class="foto-vacia-texto">pon aquí<br>"fotos/foto1.jpg"</span>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- SPREAD 3 -->
+      <article class="pagina" data-index="2">
+        <div class="spread">
+          <div class="hoja-flor hoja-flor-tl">🌸</div>
+          <div class="hoja-flor hoja-flor-br">🌸</div>
+          <div class="hoja-corazon hc1">💛</div>
+          <div class="hoja-corazon hc2">💛</div>
+
+          <div class="mitad mitad-izq">
+            <h2 class="spread-titulo" contenteditable="true">Momentos favoritos <span class="titulo-corazon">✨</span></h2>
+            <!-- CAMBIA este texto -->
+            <p class="spread-texto" contenteditable="true">Cada foto es una excusa para revivir lo bien que la pasamos juntos 💛.</p>
+          </div>
+
+          <div class="espiral-central" aria-hidden="true"></div>
+
+          <div class="mitad mitad-der">
+            <div class="marco-imagen">
+              <img src="fotos/foto2.jpeg" alt="Foto" onerror="this.closest('.marco-imagen').classList.add('sin-foto')">
+              <span class="foto-vacia-texto">pon aquí<br>"fotos/foto2.jpg"</span>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- SPREAD 4 -->
+      <article class="pagina" data-index="3">
+        <div class="spread">
+          <div class="hoja-flor hoja-flor-tl">🌸</div>
+          <div class="hoja-flor hoja-flor-br">🌸</div>
+          <div class="hoja-corazon hc1">💛</div>
+          <div class="hoja-corazon hc2">💛</div>
+
+          <div class="mitad mitad-izq">
+            <h2 class="spread-titulo" contenteditable="true">Lo que siento <span class="titulo-corazon">💗</span></h2>
+            <!-- CAMBIA este texto -->
+            <p class="spread-texto" contenteditable="true">Cada día contigo confirmo que quiero seguir sumando meses, y luego años, a esta historia 🌹.</p>
+          </div>
+
+          <div class="espiral-central" aria-hidden="true"></div>
+
+          <div class="mitad mitad-der">
+            <div class="marco-imagen">
+              <img src="fotos/ilustracion-sentados.png" alt="Pareja sentada mirando el paisaje">
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- SPREAD 5 -->
+      <article class="pagina" data-index="4">
+        <div class="spread">
+          <div class="hoja-flor hoja-flor-tl">🌸</div>
+          <div class="hoja-flor hoja-flor-br">🌸</div>
+          <div class="hoja-corazon hc1">💛</div>
+          <div class="hoja-corazon hc2">💛</div>
+
+          <div class="mitad mitad-izq">
+            <h2 class="spread-titulo" contenteditable="true">Otro momento lindo <span class="titulo-corazon">🌷</span></h2>
+            <!-- CAMBIA este texto -->
+            <p class="spread-texto" contenteditable="true">Contigo todo se siente en su lugar, recuerdo este momento como si fuera ayer donde todo tomo sentido en nuestra vida ✨.</p>
+          </div>
+
+          <div class="espiral-central" aria-hidden="true"></div>
+
+          <div class="mitad mitad-der">
+            <div class="marco-imagen">
+              <img src="fotos/foto3.jpeg" alt="Foto" onerror="this.closest('.marco-imagen').classList.add('sin-foto')">
+              <span class="foto-vacia-texto">pon aquí<br>"fotos/foto3.jpg"</span>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- SPREAD 6 — carta -->
+      <article class="pagina" data-index="5">
+        <div class="spread">
+          <div class="hoja-flor hoja-flor-tl">🌸</div>
+          <div class="hoja-flor hoja-flor-br">🌸</div>
+          <div class="hoja-corazon hc1">💛</div>
+          <div class="hoja-corazon hc2">💛</div>
+
+          <div class="mitad mitad-izq">
+            <h2 class="spread-titulo" contenteditable="true">Gracias por<br>este mes <span class="titulo-corazon">💌</span></h2>
+            <!-- CAMBIA esta carta -->
+            <p class="spread-texto" contenteditable="true">Gracias por cada mensaje, cada risa y cada pequeño detalle que hicieron de este mes algo inolvidable. Gracias por elegirme cada día y aquí sigo, eligiéndote también 💟.</p>
+          </div>
+
+          <div class="espiral-central" aria-hidden="true"></div>
+
+          <div class="mitad mitad-der">
+            <div class="marco-imagen">
+              <img src="fotos/foto4.jpeg" alt="Foto" onerror="this.closest('.marco-imagen').classList.add('sin-foto')">
+              <span class="foto-vacia-texto">pon aquí<br>"fotos/foto4.jpg"</span>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- SPREAD 7 — final -->
+      <article class="pagina pagina-final-fija" data-index="6">
+        <div class="spread">
+          <div class="hoja-flor hoja-flor-tl">🌸</div>
+          <div class="hoja-flor hoja-flor-br">🌸</div>
+          <div class="hoja-corazon hc1">💛</div>
+          <div class="hoja-corazon hc2">💛</div>
+
+          <div class="mitad mitad-izq">
+            <h2 class="spread-titulo spread-titulo-final" contenteditable="true">Te amo <span class="titulo-corazon">❤</span></h2>
+            <!-- CAMBIA esta frase final -->
+            <p class="spread-texto" contenteditable="true">Feliz primer mes, mi amor. Para muchos meses más juntos 💖🎁🎉.</p>
+            <button id="reiniciar" class="pildora pildora-mini">volver a empezar</button>
+          </div>
+
+          <div class="espiral-central" aria-hidden="true"></div>
+
+          <div class="mitad mitad-der">
+            <div class="marco-imagen">
+              <img src="fotos/foto5.jpeg" alt="Foto" onerror="this.closest('.marco-imagen').classList.add('sin-foto')">
+              <span class="foto-vacia-texto">pon aquí<br>"fotos/foto5.jpg"</span>
+            </div>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </div>
+
+  <!-- Botones de navegación, como en la imagen -->
+  <div class="controles-nav">
+    <button id="prev" class="pildora pildora-nav">← Anterior</button>
+    <button id="next" class="pildora pildora-nav">Siguiente →</button>
+  </div>
+
+ 
+  <!-- input oculto para subir fotos al hacer clic en un marco -->
+  <input type="file" id="inputFoto" accept="image/*" hidden>
+
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>
